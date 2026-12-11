@@ -100,3 +100,17 @@ test('prints help without a file', () => {
   assert.equal(code, 0);
   assert.match(io.output(), /Usage: yamlgen/);
 });
+
+test('returns 1 when the template cannot be read', () => {
+  withTempDir((dir) => {
+    const io = capture();
+    const code = run(['missing.yml'], {
+      cwd: dir,
+      env: {},
+      stdout: io.stdout,
+      stderr: io.stderr,
+    });
+    assert.equal(code, 1);
+    assert.match(io.errors(), /cannot read missing.yml/);
+  });
+});
